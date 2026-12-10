@@ -9,3 +9,5 @@ intellij-settings/
 /invoices/
 .claude
 **/CLAUDE.md
+**/*.actual
+/.kotlin/

@@ -18,6 +18,7 @@ import org.http4k.typeflows.GithubActionConstants.CHECKOUT
 import org.http4k.typeflows.GithubActionConstants.JAVA_VERSION
 import org.http4k.typeflows.GithubActionConstants.JDK
 import org.http4k.typeflows.GithubActionConstants.SETUP_JAVA
+import org.http4k.typeflows.GithubActionConstants.http4kMavenCredentials
 
 class BuildWorkflow : Builder<Workflow> {
     override fun build() = Workflow("build") {
@@ -33,18 +34,18 @@ class BuildWorkflow : Builder<Workflow> {
         val discover = Job("discover_modules", RunsOn.of("ubuntu-latest")) {
 
             steps += Checkout(CHECKOUT)
-            val runCommand = RunCommand(
+            steps += SetupJava(JDK, JAVA_VERSION, SETUP_JAVA)
+            steps += RunCommand(
                 $$"""
-                  # Find all build.gradle.kts files except the root one
-                  MODULES=$(find . -type f -name "build.gradle.kts" -not -path "./build.gradle.kts" | sed -e 's|^./||' -e 's|/build.gradle.kts||' | sed -e 's|/|-|g' | awk '{print "\":" $0 "\""}' | tr '\n' ',' | sed 's/,$//')
-                  echo "modules=[${MODULES}]" >> $GITHUB_OUTPUT
-                  echo "Found modules: [$MODULES]"
+                  ./gradlew --quiet listModules
+                  echo "modules=$(cat build/modules.json)" >> $GITHUB_OUTPUT
+                  echo "Found modules: $(cat build/modules.json)"
                 """.trimIndent(),
             ) {
-                name = "Find all build.gradle.kts files and extract module paths"
+                name = "List the modules the build includes"
                 id = "set-modules"
+                env.http4kMavenCredentials()
             }
-            steps += runCommand
 
             outputs += Output.string("modules", $$"""${{ steps.set-modules.outputs.modules }}""")
 
@@ -60,8 +61,9 @@ class BuildWorkflow : Builder<Workflow> {
 
             steps += Checkout(CHECKOUT)
             steps += SetupJava(JDK, JAVA_VERSION, SETUP_JAVA)
-            steps += RunCommand($$"./gradlew ${{ matrix.project }}:build") {
+            steps += RunCommand($$"./gradlew ${{ matrix.module }}:build") {
                 name = "Build and test module"
+                env.http4kMavenCredentials()
             }
             steps += UseAction(PR_LABELER) {
                 condition = GitHub.event_name.isEqualTo("pull_request")

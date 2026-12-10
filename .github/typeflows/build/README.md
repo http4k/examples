@@ -30,9 +30,15 @@ flowchart TD
     action1["🎬 actions<br/>checkout"]
     style action1 fill:#e1f5fe,stroke:#0277bd
     step1 -.-> action1
-    step2["Step 2: Find all build.gradle.kts files and extract module paths<br/>💻 bash"]
-    style step2 fill:#f3e5f5,stroke:#7b1fa2
+    step2["Step 2: Setup Java"]
+    style step2 fill:#f8f9fa,stroke:#495057
+    action2["🎬 actions<br/>setup-java<br/><br/>📝 Inputs:<br/>• java-version: 21<br/>• distribution: temurin"]
+    style action2 fill:#e1f5fe,stroke:#0277bd
+    step2 -.-> action2
     step1 --> step2
+    step3["Step 3: List the modules the build includes<br/>💻 bash"]
+    style step3 fill:#f3e5f5,stroke:#7b1fa2
+    step2 --> step3
 ```
 
 **Step Types Legend:**

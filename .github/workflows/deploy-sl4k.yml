@@ -1,0 +1,35 @@
+name: Deploy sl4k
+on:
+  push:
+    branches:
+    - master
+  workflow_dispatch:
+jobs:
+  deploy-sl4k:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Setup Java
+      uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+      with:
+        cache: gradle
+        java-version: '21'
+        distribution: temurin
+    - name: Build
+      run: ./gradlew :aether-fanbelt-sl4k:check :aether-fanbelt-sl4k:installDist
+      env:
+        HTTP4K_MAVEN_USER: ${{ secrets.LTS_MAVEN_USER }}
+        HTTP4K_MAVEN_PASSWORD: ${{ secrets.LTS_MAVEN_PASSWORD }}
+      shell: bash
+    - name: Deploy sl4k to Heroku
+      run: |-
+        mkdir -p slug/build
+        cp -r aether/fanbelt/sl4k/build/install slug/build/
+        cp aether/fanbelt/sl4k/Procfile aether/fanbelt/sl4k/system.properties slug/
+        cd slug
+        git init -b main
+        git add -A
+        git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Deploy ${{ github.sha }}"
+        git push --force https://heroku:${{ secrets.HEROKU_API_KEY }}@git.heroku.com/http4k-demo.git main
+      shell: bash

@@ -40,6 +40,14 @@ subprojects {
     }
 }
 
+tasks.register("listModules") {
+    val modules = subprojects.map { it.path }
+    val output = layout.buildDirectory.file("modules.json")
+    inputs.property("modules", modules)
+    outputs.file(output)
+    doLast { output.get().asFile.writeText(modules.joinToString(",", "[", "]") { "\"$it\"" }) }
+}
+
 dependencies {
     typeflowsApi(libs.typeflows.github)
     typeflowsApi(libs.typeflows.github.marketplace)

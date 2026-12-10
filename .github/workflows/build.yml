@@ -14,13 +14,20 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-    - name: Find all build.gradle.kts files and extract module paths
+    - name: Setup Java
+      uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+      with:
+        java-version: '21'
+        distribution: temurin
+    - name: List the modules the build includes
       id: set-modules
       run: |-
-        # Find all build.gradle.kts files except the root one
-        MODULES=$(find . -type f -name "build.gradle.kts" -not -path "./build.gradle.kts" | sed -e 's|^./||' -e 's|/build.gradle.kts||' | sed -e 's|/|-|g' | awk '{print "\":" $0 "\""}' | tr '\n' ',' | sed 's/,$//')
-        echo "modules=[${MODULES}]" >> $GITHUB_OUTPUT
-        echo "Found modules: [$MODULES]"
+        ./gradlew --quiet listModules
+        echo "modules=$(cat build/modules.json)" >> $GITHUB_OUTPUT
+        echo "Found modules: $(cat build/modules.json)"
+      env:
+        HTTP4K_MAVEN_USER: ${{ secrets.LTS_MAVEN_USER }}
+        HTTP4K_MAVEN_PASSWORD: ${{ secrets.LTS_MAVEN_PASSWORD }}
       shell: bash
   build:
     runs-on: ubuntu-latest
@@ -40,7 +47,10 @@ jobs:
         java-version: '21'
         distribution: temurin
     - name: Build and test module
-      run: ./gradlew ${{ matrix.project }}:build
+      run: ./gradlew ${{ matrix.module }}:build
+      env:
+        HTTP4K_MAVEN_USER: ${{ secrets.LTS_MAVEN_USER }}
+        HTTP4K_MAVEN_PASSWORD: ${{ secrets.LTS_MAVEN_PASSWORD }}
       shell: bash
     - name: Tag automerge branch
       if: github.event_name == 'pull_request'
