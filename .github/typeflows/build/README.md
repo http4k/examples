@@ -38,9 +38,15 @@ flowchart TD
     style action2 fill:#e1f5fe,stroke:#0277bd
     step2 -.-> action2
     step1 --> step2
-    step3["Step 3: List the modules the build includes<br/>💻 bash"]
-    style step3 fill:#f3e5f5,stroke:#7b1fa2
+    step3["Step 3: Setup Gradle"]
+    style step3 fill:#f8f9fa,stroke:#495057
+    action3["🎬 gradle<br/>actions/setup-gradle"]
+    style action3 fill:#e1f5fe,stroke:#0277bd
+    step3 -.-> action3
     step2 --> step3
+    step4["Step 4: List the modules the build includes<br/>💻 bash"]
+    style step4 fill:#f3e5f5,stroke:#7b1fa2
+    step3 --> step4
 ```
 
 **Step Types Legend:**
@@ -76,9 +82,15 @@ flowchart TD
     style action2 fill:#e1f5fe,stroke:#0277bd
     step2 -.-> action2
     step1 --> step2
-    step3["Step 3: Build and test module<br/>💻 bash"]
-    style step3 fill:#f3e5f5,stroke:#7b1fa2
+    step3["Step 3: Setup Gradle"]
+    style step3 fill:#f8f9fa,stroke:#495057
+    action3["🎬 gradle<br/>actions/setup-gradle"]
+    style action3 fill:#e1f5fe,stroke:#0277bd
+    step3 -.-> action3
     step2 --> step3
+    step4["Step 4: Build and test module<br/>💻 bash"]
+    style step4 fill:#f3e5f5,stroke:#7b1fa2
+    step3 --> step4
 ```
 
 **Step Types Legend:**
@@ -114,12 +126,18 @@ flowchart TD
     style action2 fill:#e1f5fe,stroke:#0277bd
     step2 -.-> action2
     step1 --> step2
-    step3["Step 3: Package sl4k<br/>💻 bash"]
-    style step3 fill:#f3e5f5,stroke:#7b1fa2
+    step3["Step 3: Setup Gradle"]
+    style step3 fill:#f8f9fa,stroke:#495057
+    action3["🎬 gradle<br/>actions/setup-gradle"]
+    style action3 fill:#e1f5fe,stroke:#0277bd
+    step3 -.-> action3
     step2 --> step3
-    step4["Step 4: Deploy sl4k to Heroku<br/>💻 bash"]
+    step4["Step 4: Package sl4k<br/>💻 bash"]
     style step4 fill:#f3e5f5,stroke:#7b1fa2
     step3 --> step4
+    step5["Step 5: Deploy sl4k to Heroku<br/>💻 bash"]
+    style step5 fill:#f3e5f5,stroke:#7b1fa2
+    step4 --> step5
 ```
 
 **Step Types Legend:**

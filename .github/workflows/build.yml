@@ -17,6 +17,8 @@ jobs:
       with:
         java-version: '21'
         distribution: temurin
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
     - name: List the modules the build includes
       id: set-modules
       run: |-
@@ -44,6 +46,8 @@ jobs:
       with:
         java-version: '21'
         distribution: temurin
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
     - name: Build and test module
       run: ./gradlew ${{ matrix.module }}:build
       env:
@@ -63,6 +67,8 @@ jobs:
       with:
         java-version: '21'
         distribution: temurin
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
     - name: Package sl4k
       run: ./gradlew :http4k-aether-fanbelt-sl4k:installDist
       env:

@@ -4,6 +4,7 @@ import io.typeflows.github.workflow.RunsOn.Companion.UBUNTU_LATEST
 import io.typeflows.github.workflow.Workflow
 import io.typeflows.github.workflow.step.RunCommand
 import io.typeflows.github.workflow.step.marketplace.Checkout
+import io.typeflows.github.workflow.step.marketplace.SetupGradle
 import io.typeflows.github.workflow.step.marketplace.SetupJava
 import io.typeflows.github.workflow.trigger.Branches
 import io.typeflows.github.workflow.trigger.Push
@@ -12,6 +13,7 @@ import io.typeflows.util.Builder
 import org.http4k.typeflows.GithubActionConstants.CHECKOUT
 import org.http4k.typeflows.GithubActionConstants.JAVA_VERSION
 import org.http4k.typeflows.GithubActionConstants.JDK
+import org.http4k.typeflows.GithubActionConstants.SETUP_GRADLE
 import org.http4k.typeflows.GithubActionConstants.SETUP_JAVA
 import org.http4k.typeflows.GithubActionConstants.http4kMavenCredentials
 
@@ -33,6 +35,7 @@ class BuildWorkflow : Builder<Workflow> {
 
             steps += Checkout(CHECKOUT)
             steps += SetupJava(JDK, JAVA_VERSION, SETUP_JAVA)
+            steps += SetupGradle(SETUP_GRADLE)
             steps += RunCommand("./gradlew :http4k-aether-fanbelt-sl4k:installDist") {
                 name = "Package sl4k"
                 env.http4kMavenCredentials()
