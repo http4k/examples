@@ -6,6 +6,9 @@ http4k-pro provides advanced features for enterprise applications, building on t
 
 ## Modules
 
+### [A2A (Agent2Agent Protocol)](./a2a)
+Builds and tests an A2A agent with http4k.
+
 ### [Hot Reload](./hot-reload)
 Demonstrates the http4k hot-reload feature that allows for automatic application reloading during development without server restarts. Perfect for rapid development cycles.
 

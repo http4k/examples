@@ -1,19 +1,18 @@
 # Verify supply chain
 
-A small http4k app that uses the `org.http4k.verify` Gradle plugin. The plugin checks the cosign signatures of the http4k artifacts that the app gets from the EE repository.
+A small http4k app that applies the [http4k Verify](https://www.http4k.org/ecosystem/enterprise/reference/verify/) Gradle plugin. The plugin checks the signatures of the http4k artifacts that the app depends on.
 
-```kotlin
-plugins {
-    id("org.http4k.verify") version "6.68.0.0-ee"
-}
-```
-
-Verify the http4k dependencies:
+## Verify it
 
 ```shell
 ./gradlew :http4k-ee-verify-supply-chain:verifyHttp4kDependencies
 ```
 
-The task fails when an artifact does not verify. It writes the signatures, provenance and SBOMs it checked, and a `verification-report.json`, to `build/http4k-verify`.
+The task fails when an artifact does not verify. It writes the artifacts it checked, and its report, to `build/http4k-verify`.
 
-Run the app with `./gradlew :http4k-ee-verify-supply-chain:run`, then call it: `curl http://localhost:9000/ping`.
+## Run it
+
+```shell
+./gradlew :http4k-ee-verify-supply-chain:run
+curl http://localhost:9000/ping
+```
