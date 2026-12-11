@@ -12,7 +12,7 @@ class Typeflows : Builder<TypeflowsGitHubRepo> {
     override fun build() = TypeflowsGitHubRepo {
         dotGithub = DotGitHub {
             workflows += BuildWorkflow()
-            workflows += DeploySl4kWorkflow()
+            workflows += BuildPullRequestWorkflow()
             workflows += CreatePrForHttp4kUpgradeWorkflow()
             workflows += HandlePrForHttp4kUpgradeWorkflow()
             workflows += UpdateGradleProjectDependencies(

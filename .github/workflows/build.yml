@@ -3,9 +3,7 @@ on:
   push:
     branches:
     - '*'
-  pull_request:
-    branches:
-    - '*'
+  workflow_dispatch:
 jobs:
   discover_modules:
     runs-on: ubuntu-latest
@@ -52,10 +50,33 @@ jobs:
         HTTP4K_MAVEN_USER: ${{ secrets.LTS_MAVEN_USER }}
         HTTP4K_MAVEN_PASSWORD: ${{ secrets.LTS_MAVEN_PASSWORD }}
       shell: bash
-    - name: Tag automerge branch
-      if: github.event_name == 'pull_request'
-      uses: TimonVS/pr-labeler-action@f9c084306ce8b3f488a8f3ee1ccedc6da131d1af
+  deploy-sl4k:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master'
+    needs:
+    - build
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Setup Java
+      uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
       with:
-        configuration-path: .github/pr-labeler.yml
+        java-version: '21'
+        distribution: temurin
+    - name: Package sl4k
+      run: ./gradlew :http4k-aether-fanbelt-sl4k:installDist
       env:
-        GITHUB_TOKEN: ${{ secrets.ORG_PUBLIC_REPO_RELEASE_TRIGGERING }}
+        HTTP4K_MAVEN_USER: ${{ secrets.LTS_MAVEN_USER }}
+        HTTP4K_MAVEN_PASSWORD: ${{ secrets.LTS_MAVEN_PASSWORD }}
+      shell: bash
+    - name: Deploy sl4k to Heroku
+      run: |-
+        mkdir -p slug/build
+        cp -r http4k-aether/fanbelt/sl4k/build/install slug/build/
+        cp http4k-aether/fanbelt/sl4k/Procfile http4k-aether/fanbelt/sl4k/system.properties slug/
+        cd slug
+        git init -b main
+        git add -A
+        git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Deploy ${{ github.sha }}"
+        git push --force https://heroku:${{ secrets.HEROKU_API_KEY }}@git.heroku.com/http4k-demo.git main
+      shell: bash

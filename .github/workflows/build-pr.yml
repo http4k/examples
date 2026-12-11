@@ -1,0 +1,57 @@
+name: Build Pull Request
+on:
+  pull_request:
+    branches:
+    - '*'
+jobs:
+  discover_modules:
+    runs-on: ubuntu-latest
+    outputs:
+      modules: ${{ steps.set-modules.outputs.modules }}
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Setup Java
+      uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+      with:
+        java-version: '21'
+        distribution: temurin
+    - name: List the modules the build includes
+      id: set-modules
+      run: |-
+        ./gradlew --quiet listModules
+        echo "modules=$(cat build/modules.json)" >> $GITHUB_OUTPUT
+        echo "Found modules: $(cat build/modules.json)"
+      shell: bash
+  build:
+    runs-on: ubuntu-latest
+    needs:
+    - discover_modules
+    strategy:
+      matrix:
+        module:
+        - ${{ fromJson(needs.discover_modules.outputs.modules) }}
+      fail-fast: false
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+    - name: Setup Java
+      uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+      with:
+        java-version: '21'
+        distribution: temurin
+    - name: Build and test module
+      run: ./gradlew ${{ matrix.module }}:build
+      shell: bash
+  label:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    needs:
+    - build
+    steps:
+    - name: Tag automerge branch
+      uses: TimonVS/pr-labeler-action@f9c084306ce8b3f488a8f3ee1ccedc6da131d1af
+      with:
+        configuration-path: .github/pr-labeler.yml
+      env:
+        GITHUB_TOKEN: ${{ secrets.ORG_PUBLIC_REPO_RELEASE_TRIGGERING }}
