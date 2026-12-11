@@ -13,7 +13,13 @@ REDIS_URL=redis://localhost:6379 ./gradlew :http4k-aether-fanbelt-sl4k:run
 
 Open http://localhost:9000/teams/demo/.
 
-In memory, with no Redis: run `main` in `src/test/kotlin/sl4k/localMain.kt` from your IDE, then open http://localhost:9001/teams/demo/.
+In memory, with no Redis:
+
+```shell
+./gradlew :http4k-aether-fanbelt-sl4k:runLocal
+```
+
+Open http://localhost:9001/teams/demo/.
 
 ## Deploy it
 

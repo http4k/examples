@@ -20,3 +20,9 @@ application {
     mainClass = "sl4k.MainKt"
     applicationName = "sl4k"
 }
+
+tasks.register<JavaExec>("runLocal") {
+    group = "application"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass = "sl4k.LocalMainKt"
+}
