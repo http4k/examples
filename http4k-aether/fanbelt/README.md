@@ -19,12 +19,12 @@ Each example is its own module, laid out the same way ([the shape of an app](htt
 
 | Example | Run | What it shows |
 |---|---|---|
-| Todos | `./gradlew :aether-fanbelt-todo:run` | The smallest app: operations, validation, one region. Each list is a tenant. |
-| Box office | `./gradlew :aether-fanbelt-boxoffice:run` | The tutorial's example: fans racing for seats, reservations that lapse, who's watching, and payment taken by a job. |
-| Features | `./gradlew :aether-fanbelt-features:run` | A software team's project space, one small tool per concept: a planning sheet with live cursors and a CSV download, rooms to talk in, a noticeboard, CI builds posted by webhook, and a status read from another service. |
-| Chat (sl4k) | `./gradlew :aether-fanbelt-sl4k:run` | A team chat: unread counts, typing indicators, private channels, threads, reactions, search, attachments and link previews. |
+| Todos | `./gradlew :http4k-aether-fanbelt-todo:run` | The smallest app: operations, validation, one region. Each list is a tenant. |
+| Box office | `./gradlew :http4k-aether-fanbelt-boxoffice:run` | The tutorial's example: fans racing for seats, reservations that lapse, who's watching, and payment taken by a job. |
+| Features | `./gradlew :http4k-aether-fanbelt-features:run` | A software team's project space, one small tool per concept: a planning sheet with live cursors and a CSV download, rooms to talk in, a noticeboard, CI builds posted by webhook, and a status read from another service. |
+| Chat (sl4k) | `./gradlew :http4k-aether-fanbelt-sl4k:run` | A team chat: unread counts, typing indicators, private channels, threads, reactions, search, attachments and link previews. |
 
-Tests run every example in memory: `./gradlew :aether-fanbelt-todo:test`.
+Tests run every example in memory: `./gradlew :http4k-aether-fanbelt-todo:test`.
 
 ## Storage
 
@@ -41,11 +41,11 @@ With Docker:
 ```
 docker run -d --name fanbelt-pg -e POSTGRES_PASSWORD=secret -p 5432:5432 postgres:16
 docker run -d --name fanbelt-redis -p 6379:6379 redis:7
-./gradlew :aether-fanbelt-features:runDistributed
+./gradlew :http4k-aether-fanbelt-features:runDistributed
 ```
 
 `runDistributed` runs as several nodes as it is: start it twice, and the two nodes share storage and the bus.
 
 ## Tests
 
-`./gradlew :aether-fanbelt-todo:test` runs an example's scenarios through the domain, an emulated browser and headless Chromium, through Playwright. The Postgres and Redis tests start their own databases with Testcontainers, so they need Docker. Playwright downloads Chromium on first use. Its checks that someone has left wait a few seconds, because a closed tab is only noticed at the stream's next ping.
+`./gradlew :http4k-aether-fanbelt-todo:test` runs an example's scenarios through the domain, an emulated browser and headless Chromium, through Playwright. The Postgres and Redis tests start their own databases with Testcontainers, so they need Docker. Playwright downloads Chromium on first use. Its checks that someone has left wait a few seconds, because a closed tab is only noticed at the stream's next ping.

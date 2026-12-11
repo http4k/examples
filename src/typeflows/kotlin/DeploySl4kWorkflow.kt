@@ -24,15 +24,15 @@ class DeploySl4kWorkflow : Builder<Workflow> {
         jobs += Job("deploy-sl4k", RunsOn.of("ubuntu-latest")) {
             steps += Checkout(CHECKOUT)
             steps += SetupJava(JDK, JAVA_VERSION, SETUP_JAVA) { with += mapOf("cache" to "gradle") }
-            steps += RunCommand("./gradlew :aether-fanbelt-sl4k:check :aether-fanbelt-sl4k:installDist") {
+            steps += RunCommand("./gradlew :http4k-aether-fanbelt-sl4k:check :http4k-aether-fanbelt-sl4k:installDist") {
                 name = "Build"
                 env.http4kMavenCredentials()
             }
             steps += RunCommand(
                 $$"""
                 mkdir -p slug/build
-                cp -r aether/fanbelt/sl4k/build/install slug/build/
-                cp aether/fanbelt/sl4k/Procfile aether/fanbelt/sl4k/system.properties slug/
+                cp -r http4k-aether/fanbelt/sl4k/build/install slug/build/
+                cp http4k-aether/fanbelt/sl4k/Procfile http4k-aether/fanbelt/sl4k/system.properties slug/
                 cd slug
                 git init -b main
                 git add -A

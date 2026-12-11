@@ -8,7 +8,7 @@ These sample projects are designed to demonstrate how easy it is to use the vari
 - **[http4k Connect](./http4k-connect)** - for examples using the http4k-connect library.
 - **[http4k Pro](./http4k-pro)** - for examples using the commercial http4k-pro libraries.
 - **[http4k EE](./http4k-ee)** - for examples using the http4k Enterprise Edition. These need http4k EE credentials.
-- **[http4k Aether](./aether)** - for examples using the http4k EE Aether libraries, such as Fanbelt. These need http4k EE credentials.
+- **[http4k Aether](./http4k-aether)** - for examples using the http4k EE Aether libraries, such as Fanbelt. These need http4k EE credentials.
 
 ## http4k EE examples
 

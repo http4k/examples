@@ -17,7 +17,7 @@ jobs:
         java-version: '21'
         distribution: temurin
     - name: Build
-      run: ./gradlew :aether-fanbelt-sl4k:check :aether-fanbelt-sl4k:installDist
+      run: ./gradlew :http4k-aether-fanbelt-sl4k:check :http4k-aether-fanbelt-sl4k:installDist
       env:
         HTTP4K_MAVEN_USER: ${{ secrets.LTS_MAVEN_USER }}
         HTTP4K_MAVEN_PASSWORD: ${{ secrets.LTS_MAVEN_PASSWORD }}
@@ -25,8 +25,8 @@ jobs:
     - name: Deploy sl4k to Heroku
       run: |-
         mkdir -p slug/build
-        cp -r aether/fanbelt/sl4k/build/install slug/build/
-        cp aether/fanbelt/sl4k/Procfile aether/fanbelt/sl4k/system.properties slug/
+        cp -r http4k-aether/fanbelt/sl4k/build/install slug/build/
+        cp http4k-aether/fanbelt/sl4k/Procfile http4k-aether/fanbelt/sl4k/system.properties slug/
         cd slug
         git init -b main
         git add -A

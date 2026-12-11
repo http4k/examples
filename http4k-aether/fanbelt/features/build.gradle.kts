@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    http4kPatches(project(":aether-fanbelt-http4k-patches"))
+    http4kPatches(project(":http4k-aether-fanbelt-http4k-patches"))
     api(libs.http4k.template.handlebars)
     api(libs.http4k.fanbelt.exposed)
     api(libs.http4k.fanbelt.postgres)
