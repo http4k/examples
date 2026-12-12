@@ -11,7 +11,6 @@ import org.http4k.core.Method.GET
 import org.http4k.core.Response
 import org.http4k.core.Status.Companion.SEE_OTHER
 import org.http4k.core.then
-import org.http4k.fanbelt.events.ReportFailures
 import org.http4k.fanbelt.infrastructure.AppInfra
 import org.http4k.fanbelt.infrastructure.AppRuntime
 import org.http4k.fanbelt.infrastructure.Node
@@ -38,8 +37,5 @@ fun App(runtime: AppRuntime = AppRuntime(), infrastructure: (AppRuntime) -> AppI
 
     val home = poly(EnsureViewer(runtime.random).then("/" bind GET to { Response(SEE_OTHER).location(workspace.uri(TenantId.of("demo"))) }))
 
-    val app = ReportFailures(runtime.events)
-        .then(poly(home, workspace.routes(identified.then(oneTheatre))))
-
-    return Node(app, infra, orders.charge)
+    return Node(poly(home, workspace.routes(identified.then(oneTheatre))), infra, orders.charge)
 }

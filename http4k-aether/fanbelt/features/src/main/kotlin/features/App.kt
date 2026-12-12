@@ -18,7 +18,6 @@ import features.status.StatusFeature
 import features.status.StatusPage
 import org.http4k.core.Uri
 import org.http4k.core.then
-import org.http4k.fanbelt.events.ReportFailures
 import org.http4k.fanbelt.infrastructure.AppInfra
 import org.http4k.fanbelt.infrastructure.AppRuntime
 import org.http4k.fanbelt.infrastructure.Node
@@ -59,14 +58,5 @@ fun App(
 
     val home = poly(EnsureViewer(runtime.random).then(HomeRoutes(workspace, renderer)))
 
-    val app = ReportFailures(runtime.events)
-        .then(
-            poly(
-                home,
-                machines,
-                workspace.routes(identified.then(oneSpace))
-            )
-        )
-
-    return Node(app, infra, announcements.opened)
+    return Node(poly(home, machines, workspace.routes(identified.then(oneSpace))), infra, announcements.opened)
 }

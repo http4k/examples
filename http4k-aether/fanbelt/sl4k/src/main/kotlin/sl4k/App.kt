@@ -7,7 +7,6 @@ import org.http4k.core.Status.Companion.SEE_OTHER
 import org.http4k.core.Uri
 import org.http4k.core.then
 import org.http4k.fanbelt.auth.Authenticated
-import org.http4k.fanbelt.events.ReportFailures
 import org.http4k.fanbelt.infrastructure.AppInfra
 import org.http4k.fanbelt.infrastructure.AppRuntime
 import org.http4k.fanbelt.infrastructure.Node
@@ -44,10 +43,7 @@ fun App(
         FoundTeam(workspace, Teams(runtime)),
     )
 
-    val app = ReportFailures(runtime.events)
-        .then(poly(home, workspace.routes(Authenticated(principal, refused) { it.viewerId()?.let(::Viewer) }.then(oneTeam))))
-
-    return Node(app, infra, chat.unfurling.unfurl)
+    return Node(poly(home, workspace.routes(Authenticated(principal, refused) { it.viewerId()?.let(::Viewer) }.then(oneTeam))), infra, chat.unfurling.unfurl)
 }
 
 private val refused: HttpHandler = { Response(SEE_OTHER).location(Uri.of("/")) }
