@@ -17,8 +17,7 @@ import sl4k.domain.isWebLink
 import sl4k.store.ChatTables
 
 class PreviewsFeature(private val runtime: AppRuntime) : Feature<Chat, Unfurler>({ tables -> Chat(ChatTables(tables), runtime.clock, runtime.random) }) {
-    val sites = ClientFilters.ReportHttpTransaction(runtime.events)
-        .then(ClientFilters.FollowRedirects())
+    val sites = ClientFilters.FollowRedirects()
         .then(runtime.http)
 
     val previews by state(MessageId) { chat, message -> chat.previews(message) }

@@ -1,7 +1,5 @@
 package sl4k
 
-import org.http4k.core.Brotli
-import org.http4k.core.ContentEncoding
 import org.http4k.core.HttpHandler
 import org.http4k.core.Method.GET
 import org.http4k.core.Response
@@ -15,7 +13,6 @@ import org.http4k.fanbelt.infrastructure.AppRuntime
 import org.http4k.fanbelt.infrastructure.Node
 import org.http4k.fanbelt.tenancy.TenantId
 import org.http4k.fanbelt.tenancy.Workspace
-import org.http4k.filter.PolyFilters
 import org.http4k.lens.location
 import org.http4k.routing.ResourceLoader
 import org.http4k.routing.bind
@@ -47,9 +44,7 @@ fun App(
         FoundTeam(workspace, Teams(runtime)),
     )
 
-    val app = PolyFilters.Compression(ContentEncoding.Brotli())
-        .then(PolyFilters.ReportTransaction(runtime.events))
-        .then(ReportFailures(runtime.events))
+    val app = ReportFailures(runtime.events)
         .then(poly(home, workspace.routes(Authenticated(principal, refused) { it.viewerId()?.let(::Viewer) }.then(oneTeam))))
 
     return Node(app, infra, chat.unfurling.unfurl)

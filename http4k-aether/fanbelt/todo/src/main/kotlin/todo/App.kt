@@ -1,7 +1,5 @@
 package todo
 
-import org.http4k.core.Brotli
-import org.http4k.core.ContentEncoding
 import org.http4k.core.then
 import org.http4k.events.EventFilters
 import org.http4k.events.then
@@ -12,7 +10,6 @@ import org.http4k.fanbelt.infrastructure.Node
 import org.http4k.fanbelt.page.bind
 import org.http4k.fanbelt.store.Tables
 import org.http4k.fanbelt.tenancy.Workspace
-import org.http4k.filter.PolyFilters
 import org.http4k.routing.poly
 import org.http4k.template.HandlebarsTemplates
 import todo.feature.TodoFeature
@@ -41,9 +38,7 @@ fun App(runtime: AppRuntime = AppRuntime(), todos: (Tables, Random) -> Todos = :
 
     val home = poly(HomeRoutes(workspace, TodoLists(todo), renderer))
 
-    val app = PolyFilters.Compression(ContentEncoding.Brotli())
-        .then(PolyFilters.ReportTransaction(runtime.events))
-        .then(ReportFailures(runtime.events))
+    val app = ReportFailures(runtime.events)
         .then(poly(home, workspace.routes(oneList)))
 
     return Node(app, infra)
