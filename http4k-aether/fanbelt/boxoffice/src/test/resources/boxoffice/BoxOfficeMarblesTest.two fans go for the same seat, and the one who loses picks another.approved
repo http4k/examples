@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two fans go for the same seat, and the one who loses picks another</title>
+<style>
+:root { --ink: #1d1d1f; --line: #c9c9cf; --page: #ffffff; --hollow: #8a8a94; --changes: #2f9e44; --rejected: #e03131; --denied: #9c36b5; --happened: #339af0; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ececf1; --line: #4a4a52; --page: #18181b; --hollow: #9a9aa4; --changes: #40c057; --rejected: #fa5252; --denied: #cc5de8; --happened: #74c0fc; } }
+body { background: var(--page); color: var(--ink); font: 14px ui-monospace, Menlo, monospace; margin: 24px; }
+h1 { font-size: 16px; font-weight: 600; }
+.name { fill: var(--ink); }
+.lane { stroke: var(--line); stroke-width: 2; }
+.glyph { fill: #ffffff; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.changes { fill: var(--changes); }
+.rejected { fill: var(--rejected); }
+.denied { fill: var(--denied); }
+.happened { fill: var(--happened); }
+.dropped { fill: none; stroke: var(--hollow); stroke-width: 2; }
+</style>
+</head>
+<body>
+<h1>Two fans go for the same seat, and the one who loses picks another</h1>
+<svg width="1056" height="580" viewBox="0 0 1056 580" role="img" aria-label="Two fans go for the same seat, and the one who loses picks another">
+<text class="name" x="0" y="26" dominant-baseline="central">ann reserve @nyc</text><line class="lane" x1="240" y1="26" x2="1056" y2="26"/><circle class="changes" cx="274" cy="26" r="12"/><text class="glyph" x="274" y="26">✓</text>
+<text class="name" x="0" y="70" dominant-baseline="central">bob reserve @nyc</text><line class="lane" x1="240" y1="70" x2="1056" y2="70"/><circle class="rejected" cx="648" cy="70" r="12"/><text class="glyph" x="648" y="70">✗</text><circle class="changes" cx="682" cy="70" r="12"/><text class="glyph" x="682" y="70">✓</text>
+<text class="name" x="0" y="114" dominant-baseline="central">bookings:Midnight Owls @nyc</text><line class="lane" x1="240" y1="114" x2="1056" y2="114"/><circle class="happened" cx="308" cy="114" r="12"/><circle class="happened" cx="716" cy="114" r="12"/>
+<text class="name" x="0" y="158" dominant-baseline="central">#header(Midnight Owls) @nyc</text><line class="lane" x1="240" y1="158" x2="1056" y2="158"/><circle class="happened" cx="342" cy="158" r="12"/><circle class="happened" cx="750" cy="158" r="12"/>
+<text class="name" x="0" y="202" dominant-baseline="central">#seats(Midnight Owls) @nyc</text><line class="lane" x1="240" y1="202" x2="1056" y2="202"/><circle class="happened" cx="376" cy="202" r="12"/><circle class="happened" cx="784" cy="202" r="12"/>
+<text class="name" x="0" y="246" dominant-baseline="central">#basket(ann) @nyc</text><line class="lane" x1="240" y1="246" x2="1056" y2="246"/><circle class="happened" cx="410" cy="246" r="12"/><circle class="dropped" cx="818" cy="246" r="12"/>
+<text class="name" x="0" y="290" dominant-baseline="central">#basket(bob) @nyc</text><line class="lane" x1="240" y1="290" x2="1056" y2="290"/><circle class="dropped" cx="444" cy="290" r="12"/><circle class="happened" cx="852" cy="290" r="12"/>
+<text class="name" x="0" y="334" dominant-baseline="central">ann #basket @nyc</text><line class="lane" x1="240" y1="334" x2="1056" y2="334"/><circle class="happened" cx="478" cy="334" r="12"/>
+<text class="name" x="0" y="378" dominant-baseline="central">ann #header @nyc</text><line class="lane" x1="240" y1="378" x2="1056" y2="378"/><circle class="happened" cx="512" cy="378" r="12"/><circle class="happened" cx="886" cy="378" r="12"/>
+<text class="name" x="0" y="422" dominant-baseline="central">ann #seats @nyc</text><line class="lane" x1="240" y1="422" x2="1056" y2="422"/><circle class="happened" cx="546" cy="422" r="12"/><circle class="happened" cx="920" cy="422" r="12"/>
+<text class="name" x="0" y="466" dominant-baseline="central">bob #header @nyc</text><line class="lane" x1="240" y1="466" x2="1056" y2="466"/><circle class="happened" cx="580" cy="466" r="12"/><circle class="happened" cx="988" cy="466" r="12"/>
+<text class="name" x="0" y="510" dominant-baseline="central">bob #seats @nyc</text><line class="lane" x1="240" y1="510" x2="1056" y2="510"/><circle class="happened" cx="614" cy="510" r="12"/><circle class="happened" cx="1022" cy="510" r="12"/>
+<text class="name" x="0" y="554" dominant-baseline="central">bob #basket @nyc</text><line class="lane" x1="240" y1="554" x2="1056" y2="554"/><circle class="happened" cx="954" cy="554" r="12"/>
+</svg>
+</body>
+</html>

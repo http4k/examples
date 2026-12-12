@@ -49,6 +49,28 @@ class BoxOfficeMarblesTest {
         )
     }
 
+    @Test
+    fun `two fans go for the same seat, and the one who loses picks another`(approver: Approver) {
+        openTheatre(driver.infra, "nyc", SHOW to Layout(rows = 8, seatsPerRow = 12))
+        val ann = driver.fan("ann", "nyc")
+        val bob = driver.fan("bob", "nyc")
+        listOf(ann, bob).forEach { it.watches(SHOW) }
+        nameTheShowAndFans("nyc", "ann", "bob")
+
+        marbles.record {
+            ann.reserved(SHOW, SeatRef.of("F12"))
+            bob.reserved(SHOW, SeatRef.of("F12"))
+            bob.reserved(SHOW, SeatRef.of("F11"))
+        }
+
+        approver.assertApproved(
+            HtmlMarbles.render(
+                "Two fans go for the same seat, and the one who loses picks another",
+                marbles.timeline()
+            ).content
+        )
+    }
+
     private fun nameTheShowAndFans(theatre: String, vararg fans: String) {
         val tenant = TestTenant(driver.infra, TenantId.of(theatre))
         val show = tenant.tables { BoxOfficeTables(it).shows.page().items.single().id }
