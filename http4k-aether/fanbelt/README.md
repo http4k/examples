@@ -13,8 +13,6 @@ Each example has [the shape of an app](https://www.http4k.org/ecosystem/aether/r
 
 Each example's tests run its scenarios through the domain, an emulated browser and headless Chromium, with Playwright. Playwright downloads Chromium the first time it runs.
 
-[http4k-patches](./http4k-patches) holds fixes to http4k that are not released yet. The examples' tests run with these fixes.
-
 ## Learn Fanbelt
 
 - [the tutorial](https://www.http4k.org/tutorial/building_with_fanbelt/part1/), which builds the box office one concept at a time;

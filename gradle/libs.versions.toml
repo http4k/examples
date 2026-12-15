@@ -1,7 +1,7 @@
 [versions]
 arrow = "2.3.0.1"
-awsLambdaEvents = "3.16.1"
-awsSdk = "2.60.4"
+awsLambdaEvents = "3.17.0"
+awsSdk = "2.61.0"
 com-google-devtools-ksp = "2.3.15"
 forkhandles = "4.0.0.0"
 graphqlKotlin = "11.1.0"
@@ -24,10 +24,10 @@ logback = "1.6.8"
 mockk = "1.14.13"
 nimbusJoseJwt = "10.11.1"
 opentelemetry = "1.69.0"
-pulumi = "1.40.6"
-pulumiAws = "7.56.0"
+pulumi = "1.40.7"
+pulumiAws = "7.58.0"
 pulumiAwsNative = "1.89.0"
-quarkus = "4.0.2"
+quarkus = "4.0.2.1"
 quarkus-universe = "4.0.2"
 shadow = "9.6.1"
 springBoot = "4.2.0"
@@ -47,7 +47,6 @@ forkhandles-time4k = { module = "dev.forkhandles:time4k", version.ref = "forkhan
 graphql-kotlin-schema-generator = { module = "com.expediagroup:graphql-kotlin-schema-generator", version.ref = "graphqlKotlin" }
 hamkrest = { module = "com.natpryce:hamkrest", version.ref = "hamkrest" }
 hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikaricp" }
-http4k-compression = { module = "org.http4k:http4k-compression" }
 http4k-connect-core = { module = "org.http4k:http4k-connect-core" }
 http4k-fanbelt = { module = "org.http4k:http4k-fanbelt" }
 http4k-fanbelt-exposed = { module = "org.http4k:http4k-fanbelt-exposed" }
@@ -59,8 +58,6 @@ http4k-server-jetty = { module = "org.http4k:http4k-server-jetty" }
 http4k-standards = { module = "org.http4k:typeflows", version.ref = "http4k-standards" }
 http4k-template-handlebars = { module = "org.http4k:http4k-template-handlebars" }
 http4k-testing-approval = { module = "org.http4k:http4k-testing-approval" }
-http4k-testing-webdriver-datastar = { module = "org.http4k:http4k-testing-webdriver-datastar" }
-http4k-web-datastar = { module = "org.http4k:http4k-web-datastar" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
