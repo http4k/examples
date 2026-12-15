@@ -5,20 +5,20 @@
 flowchart TD
     pullrequest(["🔀 pull_request<br/>(*), branches(only: 1)"])
     subgraph buildpryml["Build Pull Request"]
-        buildpryml_discovermodules["discover_modules<br/>🐧 ubuntu-latest<br/>📤 Outputs: modules"]
-        buildpryml_build["build<br/>🐧 ubuntu-latest<br/>📊 Matrix: module (1 runs)"]
+        buildpryml_discoverecosystems["discover_ecosystems<br/>🐧 ubuntu-latest<br/>📤 Outputs: ecosystems"]
+        buildpryml_build["build<br/>🐧 ubuntu-latest<br/>📊 Matrix: ecosystem (1 runs)"]
         buildpryml_label["label<br/>🐧 ubuntu-latest<br/>🔐 if: github.event.pull_request.head.repo.full_name == github.repository"]
-        buildpryml_discovermodules --> buildpryml_build
+        buildpryml_discoverecosystems --> buildpryml_build
         buildpryml_build --> buildpryml_label
     end
-    pullrequest --> buildpryml_discovermodules
+    pullrequest --> buildpryml_discoverecosystems
 ```
 
-## Job: discover_modules
+## Job: discover_ecosystems
 
 | Job | OS | Dependencies | Config |
 |-----|----|--------------|---------| 
-| `discover_modules` | 🐧 ubuntu-latest | - | 📤 1 outputs |
+| `discover_ecosystems` | 🐧 ubuntu-latest | - | 📤 1 outputs |
 
 ### Steps
 
@@ -42,7 +42,7 @@ flowchart TD
     style action3 fill:#e1f5fe,stroke:#0277bd
     step3 -.-> action3
     step2 --> step3
-    step4["Step 4: List the modules the build includes<br/>💻 bash"]
+    step4["Step 4: List the ecosystems the build includes<br/>💻 bash"]
     style step4 fill:#f3e5f5,stroke:#7b1fa2
     step3 --> step4
 ```
@@ -62,7 +62,7 @@ flowchart TD
 
 | Job | OS | Dependencies | Config |
 |-----|----|--------------|---------| 
-| `build` | 🐧 ubuntu-latest | `discover_modules` | 🔄 matrix |
+| `build` | 🐧 ubuntu-latest | `discover_ecosystems` | 🔄 matrix |
 
 ### Steps
 
@@ -86,7 +86,7 @@ flowchart TD
     style action3 fill:#e1f5fe,stroke:#0277bd
     step3 -.-> action3
     step2 --> step3
-    step4["Step 4: Build and test module<br/>💻 bash"]
+    step4["Step 4: Build and test the ecosystem<br/>💻 bash"]
     style step4 fill:#f3e5f5,stroke:#7b1fa2
     step3 --> step4
 ```
