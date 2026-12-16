@@ -56,9 +56,9 @@ Each example module typically follows this structure:
 - Each module can be tested independently
 
 ### Continuous Integration
-GitHub Actions workflow (`.github/workflows/build.yaml`) automatically:
-- Discovers all modules dynamically
-- Builds each module in parallel matrix jobs
+GitHub Actions workflow (`.github/workflows/build.yml`, generated from `src/typeflows` by `./gradlew typeflowsExport`) automatically:
+- Discovers the ecosystems (top-level directories) dynamically
+- Builds each ecosystem in a parallel matrix job, with its `build-<ecosystem>` task (e.g. `./gradlew build-http4k-core`)
 - Uses Java 21 and Gradle caching
 - Runs on all pushes and pull requests
 - Continues building other modules even if one fails

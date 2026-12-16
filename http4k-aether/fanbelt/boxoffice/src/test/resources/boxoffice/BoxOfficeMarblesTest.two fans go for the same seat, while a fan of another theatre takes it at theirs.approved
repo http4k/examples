@@ -4,43 +4,95 @@
 <meta charset="utf-8">
 <title>Two fans go for the same seat, while a fan of another theatre takes it at theirs</title>
 <style>
-:root { --ink: #1d1d1f; --line: #c9c9cf; --page: #ffffff; --hollow: #8a8a94; --changes: #2f9e44; --rejected: #e03131; --denied: #9c36b5; --happened: #339af0; }
-@media (prefers-color-scheme: dark) { :root { --ink: #ececf1; --line: #4a4a52; --page: #18181b; --hollow: #9a9aa4; --changes: #40c057; --rejected: #fa5252; --denied: #cc5de8; --happened: #74c0fc; } }
-body { background: var(--page); color: var(--ink); font: 14px ui-monospace, Menlo, monospace; margin: 24px; }
-h1 { font-size: 16px; font-weight: 600; }
-.name { fill: var(--ink); }
-.lane { stroke: var(--line); stroke-width: 2; }
-.glyph { fill: #ffffff; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+:root { --ink: #1d1d1f; --line: #dcdce2; --band: #f6f6f8; --page: #ffffff; --hollow: #8a8a94; --changes: #2f9e44; --rejected: #e03131; --denied: #9c36b5; --happened: #f08c00; --tenant0: #f08c00; --tenant1: #1c7ed6; --tenant2: #0ca678; --tenant3: #ae3ec9; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ececf1; --line: #3a3a42; --band: #222228; --page: #18181b; --hollow: #9a9aa4; --changes: #40c057; --rejected: #fa5252; --denied: #cc5de8; --happened: #ffa94d; --tenant0: #ffa94d; --tenant1: #4dabf7; --tenant2: #38d9a9; --tenant3: #da77f2; } }
+body { background: var(--page); color: var(--ink); font: 14px system-ui, sans-serif; margin: 24px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+.band { fill: var(--band); }
+.stage { fill: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.name { fill: var(--ink); font: 13px ui-monospace, Menlo, monospace; }
+.lane { stroke: var(--line); stroke-width: 1.5; }
+.link { fill: none; stroke-width: 2; stroke-linecap: round; opacity: .8; animation: draw .3s ease-out both; }
+.marble { animation: pop .3s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; transform-origin: center; }
+.glyph { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .changes { fill: var(--changes); }
 .rejected { fill: var(--rejected); }
 .denied { fill: var(--denied); }
-.happened { fill: var(--happened); }
-.dropped { fill: none; stroke: var(--hollow); stroke-width: 2; }
+.dropped { fill: var(--page); stroke: var(--hollow); stroke-width: 2; }
+circle.tenant0 { fill: var(--tenant0); } .link.tenant0 { stroke: var(--tenant0); }
+circle.tenant1 { fill: var(--tenant1); } .link.tenant1 { stroke: var(--tenant1); }
+circle.tenant2 { fill: var(--tenant2); } .link.tenant2 { stroke: var(--tenant2); }
+circle.tenant3 { fill: var(--tenant3); } .link.tenant3 { stroke: var(--tenant3); }
+circle.happened { fill: var(--happened); } .link.happened { stroke: var(--happened); }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .link, .marble { animation: none; } }
 </style>
 </head>
 <body>
 <h1>Two fans go for the same seat, while a fan of another theatre takes it at theirs</h1>
-<svg width="954" height="888" viewBox="0 0 954 888" role="img" aria-label="Two fans go for the same seat, while a fan of another theatre takes it at theirs">
-<text class="name" x="0" y="26" dominant-baseline="central">ann reserve @nyc</text><line class="lane" x1="240" y1="26" x2="954" y2="26"/><circle class="changes" cx="274" cy="26" r="12"/><text class="glyph" x="274" y="26">✓</text>
-<text class="name" x="0" y="70" dominant-baseline="central">bob reserve @nyc</text><line class="lane" x1="240" y1="70" x2="954" y2="70"/><circle class="rejected" cx="648" cy="70" r="12"/><text class="glyph" x="648" y="70">✗</text>
-<text class="name" x="0" y="114" dominant-baseline="central">charles reserve @la</text><line class="lane" x1="240" y1="114" x2="954" y2="114"/><circle class="changes" cx="682" cy="114" r="12"/><text class="glyph" x="682" y="114">✓</text>
-<text class="name" x="0" y="158" dominant-baseline="central">bookings:Midnight Owls @nyc</text><line class="lane" x1="240" y1="158" x2="954" y2="158"/><circle class="happened" cx="308" cy="158" r="12"/>
-<text class="name" x="0" y="202" dominant-baseline="central">bookings:Midnight Owls @la</text><line class="lane" x1="240" y1="202" x2="954" y2="202"/><circle class="happened" cx="716" cy="202" r="12"/>
-<text class="name" x="0" y="246" dominant-baseline="central">#header(Midnight Owls) @nyc</text><line class="lane" x1="240" y1="246" x2="954" y2="246"/><circle class="happened" cx="342" cy="246" r="12"/>
-<text class="name" x="0" y="290" dominant-baseline="central">#seats(Midnight Owls) @nyc</text><line class="lane" x1="240" y1="290" x2="954" y2="290"/><circle class="happened" cx="376" cy="290" r="12"/>
-<text class="name" x="0" y="334" dominant-baseline="central">#basket(ann) @nyc</text><line class="lane" x1="240" y1="334" x2="954" y2="334"/><circle class="happened" cx="410" cy="334" r="12"/>
-<text class="name" x="0" y="378" dominant-baseline="central">#basket(bob) @nyc</text><line class="lane" x1="240" y1="378" x2="954" y2="378"/><circle class="dropped" cx="444" cy="378" r="12"/>
-<text class="name" x="0" y="422" dominant-baseline="central">#header(Midnight Owls) @la</text><line class="lane" x1="240" y1="422" x2="954" y2="422"/><circle class="happened" cx="750" cy="422" r="12"/>
-<text class="name" x="0" y="466" dominant-baseline="central">#seats(Midnight Owls) @la</text><line class="lane" x1="240" y1="466" x2="954" y2="466"/><circle class="happened" cx="784" cy="466" r="12"/>
-<text class="name" x="0" y="510" dominant-baseline="central">#basket(charles) @la</text><line class="lane" x1="240" y1="510" x2="954" y2="510"/><circle class="happened" cx="818" cy="510" r="12"/>
-<text class="name" x="0" y="554" dominant-baseline="central">ann #basket @nyc</text><line class="lane" x1="240" y1="554" x2="954" y2="554"/><circle class="happened" cx="478" cy="554" r="12"/>
-<text class="name" x="0" y="598" dominant-baseline="central">ann #header @nyc</text><line class="lane" x1="240" y1="598" x2="954" y2="598"/><circle class="happened" cx="512" cy="598" r="12"/>
-<text class="name" x="0" y="642" dominant-baseline="central">ann #seats @nyc</text><line class="lane" x1="240" y1="642" x2="954" y2="642"/><circle class="happened" cx="546" cy="642" r="12"/>
-<text class="name" x="0" y="686" dominant-baseline="central">bob #header @nyc</text><line class="lane" x1="240" y1="686" x2="954" y2="686"/><circle class="happened" cx="580" cy="686" r="12"/>
-<text class="name" x="0" y="730" dominant-baseline="central">bob #seats @nyc</text><line class="lane" x1="240" y1="730" x2="954" y2="730"/><circle class="happened" cx="614" cy="730" r="12"/>
-<text class="name" x="0" y="774" dominant-baseline="central">charles #basket @la</text><line class="lane" x1="240" y1="774" x2="954" y2="774"/><circle class="happened" cx="852" cy="774" r="12"/>
-<text class="name" x="0" y="818" dominant-baseline="central">charles #header @la</text><line class="lane" x1="240" y1="818" x2="954" y2="818"/><circle class="happened" cx="886" cy="818" r="12"/>
-<text class="name" x="0" y="862" dominant-baseline="central">charles #seats @la</text><line class="lane" x1="240" y1="862" x2="954" y2="862"/><circle class="happened" cx="920" cy="862" r="12"/>
+<svg width="1096" height="994" viewBox="0 0 1096 994" role="img" aria-label="Two fans go for the same seat, while a fan of another theatre takes it at theirs">
+<rect class="band" x="0" y="0" width="1096" height="160" rx="10"/><text class="stage" x="14" y="19" dominant-baseline="central">Acted</text>
+<rect class="band" x="0" y="170" width="1096" height="120" rx="10"/><text class="stage" x="14" y="189" dominant-baseline="central">Published</text>
+<rect class="band" x="0" y="300" width="1096" height="320" rx="10"/><text class="stage" x="14" y="319" dominant-baseline="central">Redrawn</text>
+<rect class="band" x="0" y="630" width="1096" height="360" rx="10"/><text class="stage" x="14" y="649" dominant-baseline="central">Sent</text>
+<text class="name" x="14" y="54" dominant-baseline="central">ann reserve @nyc</text><line class="lane" x1="246" y1="54" x2="1086" y2="54"/>
+<text class="name" x="14" y="94" dominant-baseline="central">bob reserve @nyc</text><line class="lane" x1="246" y1="94" x2="1086" y2="94"/>
+<text class="name" x="14" y="134" dominant-baseline="central">charles reserve @la</text><line class="lane" x1="246" y1="134" x2="1086" y2="134"/>
+<text class="name" x="14" y="224" dominant-baseline="central">bookings:Midnight Owls @nyc</text><line class="lane" x1="246" y1="224" x2="1086" y2="224"/>
+<text class="name" x="14" y="264" dominant-baseline="central">bookings:Midnight Owls @la</text><line class="lane" x1="246" y1="264" x2="1086" y2="264"/>
+<text class="name" x="14" y="354" dominant-baseline="central">#header(Midnight Owls) @nyc</text><line class="lane" x1="246" y1="354" x2="1086" y2="354"/>
+<text class="name" x="14" y="394" dominant-baseline="central">#seats(Midnight Owls) @nyc</text><line class="lane" x1="246" y1="394" x2="1086" y2="394"/>
+<text class="name" x="14" y="434" dominant-baseline="central">#basket(ann) @nyc</text><line class="lane" x1="246" y1="434" x2="1086" y2="434"/>
+<text class="name" x="14" y="474" dominant-baseline="central">#basket(bob) @nyc</text><line class="lane" x1="246" y1="474" x2="1086" y2="474"/>
+<text class="name" x="14" y="514" dominant-baseline="central">#header(Midnight Owls) @la</text><line class="lane" x1="246" y1="514" x2="1086" y2="514"/>
+<text class="name" x="14" y="554" dominant-baseline="central">#seats(Midnight Owls) @la</text><line class="lane" x1="246" y1="554" x2="1086" y2="554"/>
+<text class="name" x="14" y="594" dominant-baseline="central">#basket(charles) @la</text><line class="lane" x1="246" y1="594" x2="1086" y2="594"/>
+<text class="name" x="14" y="684" dominant-baseline="central">ann #basket @nyc</text><line class="lane" x1="246" y1="684" x2="1086" y2="684"/>
+<text class="name" x="14" y="724" dominant-baseline="central">ann #header @nyc</text><line class="lane" x1="246" y1="724" x2="1086" y2="724"/>
+<text class="name" x="14" y="764" dominant-baseline="central">ann #seats @nyc</text><line class="lane" x1="246" y1="764" x2="1086" y2="764"/>
+<text class="name" x="14" y="804" dominant-baseline="central">bob #header @nyc</text><line class="lane" x1="246" y1="804" x2="1086" y2="804"/>
+<text class="name" x="14" y="844" dominant-baseline="central">bob #seats @nyc</text><line class="lane" x1="246" y1="844" x2="1086" y2="844"/>
+<text class="name" x="14" y="884" dominant-baseline="central">charles #basket @la</text><line class="lane" x1="246" y1="884" x2="1086" y2="884"/>
+<text class="name" x="14" y="924" dominant-baseline="central">charles #header @la</text><line class="lane" x1="246" y1="924" x2="1086" y2="924"/>
+<text class="name" x="14" y="964" dominant-baseline="central">charles #seats @la</text><line class="lane" x1="246" y1="964" x2="1086" y2="964"/>
+<path class="link tenant0" d="M 296 68 V 210 Q 296 224 310 224 H 321" pathLength="1" stroke-dasharray="1" style="animation-delay: 0.30s"/>
+<path class="link tenant1" d="M 776 148 V 250 Q 776 264 790 264 H 801" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.30s"/>
+<path class="link tenant0" d="M 336 238 V 340 Q 336 354 350 354 H 361" pathLength="1" stroke-dasharray="1" style="animation-delay: 0.55s"/>
+<path class="link tenant0" d="M 336 238 V 380 Q 336 394 350 394 H 401" pathLength="1" stroke-dasharray="1" style="animation-delay: 0.80s"/>
+<path class="link tenant0" d="M 336 238 V 420 Q 336 434 350 434 H 441" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.05s"/>
+<path class="link tenant0" d="M 336 238 V 460 Q 336 474 350 474 H 481" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.30s"/>
+<path class="link tenant1" d="M 816 278 V 500 Q 816 514 830 514 H 841" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.55s"/>
+<path class="link tenant1" d="M 816 278 V 540 Q 816 554 830 554 H 881" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.80s"/>
+<path class="link tenant1" d="M 816 278 V 580 Q 816 594 830 594 H 921" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.05s"/>
+<path class="link tenant0" d="M 376 368 V 710 Q 376 724 390 724 H 561" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.80s"/>
+<path class="link tenant0" d="M 376 368 V 790 Q 376 804 390 804 H 641" pathLength="1" stroke-dasharray="1" style="animation-delay: 2.30s"/>
+<path class="link tenant0" d="M 416 408 V 750 Q 416 764 430 764 H 601" pathLength="1" stroke-dasharray="1" style="animation-delay: 2.05s"/>
+<path class="link tenant0" d="M 416 408 V 830 Q 416 844 430 844 H 681" pathLength="1" stroke-dasharray="1" style="animation-delay: 2.55s"/>
+<path class="link tenant0" d="M 456 448 V 670 Q 456 684 470 684 H 521" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.55s"/>
+<path class="link tenant1" d="M 856 528 V 910 Q 856 924 870 924 H 1001" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.55s"/>
+<path class="link tenant1" d="M 896 568 V 950 Q 896 964 910 964 H 1041" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.80s"/>
+<path class="link tenant1" d="M 936 608 V 870 Q 936 884 950 884 H 961" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.30s"/>
+<g class="marble" style="animation-delay: 0.30s"><circle class="changes" cx="296" cy="54" r="12"/><text class="glyph" x="296" y="54">✓</text></g>
+<g class="marble" style="animation-delay: 3.05s"><circle class="rejected" cx="736" cy="94" r="12"/><text class="glyph" x="736" y="94">✗</text></g>
+<g class="marble" style="animation-delay: 3.30s"><circle class="changes" cx="776" cy="134" r="12"/><text class="glyph" x="776" y="134">✓</text></g>
+<g class="marble" style="animation-delay: 0.55s"><circle class="tenant0" cx="336" cy="224" r="12"/></g>
+<g class="marble" style="animation-delay: 3.55s"><circle class="tenant1" cx="816" cy="264" r="12"/></g>
+<g class="marble" style="animation-delay: 0.80s"><circle class="tenant0" cx="376" cy="354" r="12"/></g>
+<g class="marble" style="animation-delay: 1.05s"><circle class="tenant0" cx="416" cy="394" r="12"/></g>
+<g class="marble" style="animation-delay: 1.30s"><circle class="tenant0" cx="456" cy="434" r="12"/></g>
+<g class="marble" style="animation-delay: 1.55s"><circle class="dropped" cx="496" cy="474" r="12"/></g>
+<g class="marble" style="animation-delay: 3.80s"><circle class="tenant1" cx="856" cy="514" r="12"/></g>
+<g class="marble" style="animation-delay: 4.05s"><circle class="tenant1" cx="896" cy="554" r="12"/></g>
+<g class="marble" style="animation-delay: 4.30s"><circle class="tenant1" cx="936" cy="594" r="12"/></g>
+<g class="marble" style="animation-delay: 1.80s"><circle class="tenant0" cx="536" cy="684" r="12"/></g>
+<g class="marble" style="animation-delay: 2.05s"><circle class="tenant0" cx="576" cy="724" r="12"/></g>
+<g class="marble" style="animation-delay: 2.30s"><circle class="tenant0" cx="616" cy="764" r="12"/></g>
+<g class="marble" style="animation-delay: 2.55s"><circle class="tenant0" cx="656" cy="804" r="12"/></g>
+<g class="marble" style="animation-delay: 2.80s"><circle class="tenant0" cx="696" cy="844" r="12"/></g>
+<g class="marble" style="animation-delay: 4.55s"><circle class="tenant1" cx="976" cy="884" r="12"/></g>
+<g class="marble" style="animation-delay: 4.80s"><circle class="tenant1" cx="1016" cy="924" r="12"/></g>
+<g class="marble" style="animation-delay: 5.05s"><circle class="tenant1" cx="1056" cy="964" r="12"/></g>
 </svg>
 </body>
 </html>

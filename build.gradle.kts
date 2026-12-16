@@ -40,12 +40,23 @@ subprojects {
     }
 }
 
-tasks.register("listModules") {
-    val modules = subprojects.map { it.path }
-    val output = layout.buildDirectory.file("modules.json")
-    inputs.property("modules", modules)
+// Each top-level directory is an ecosystem, built as one CI job by its build-<ecosystem> task.
+val ecosystems = subprojects.groupBy { it.projectDir.relativeTo(rootDir).invariantSeparatorsPath.substringBefore('/') }
+
+ecosystems.forEach { (ecosystem, modules) ->
+    tasks.register("build-$ecosystem") {
+        group = "build"
+        description = "Builds and tests every module in $ecosystem."
+        dependsOn(modules.map { "${it.path}:build" })
+    }
+}
+
+tasks.register("listEcosystems") {
+    val names = ecosystems.keys.sorted()
+    val output = layout.buildDirectory.file("ecosystems.json")
+    inputs.property("ecosystems", names)
     outputs.file(output)
-    doLast { output.get().asFile.writeText(modules.joinToString(",", "[", "]") { "\"$it\"" }) }
+    doLast { output.get().asFile.writeText(names.joinToString(",", "[", "]") { "\"$it\"" }) }
 }
 
 dependencies {

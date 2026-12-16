@@ -4,10 +4,10 @@ on:
     branches:
     - '*'
 jobs:
-  discover_modules:
+  discover_ecosystems:
     runs-on: ubuntu-latest
     outputs:
-      modules: ${{ steps.set-modules.outputs.modules }}
+      ecosystems: ${{ steps.set-ecosystems.outputs.ecosystems }}
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -18,21 +18,21 @@ jobs:
         distribution: temurin
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
-    - name: List the modules the build includes
-      id: set-modules
+    - name: List the ecosystems the build includes
+      id: set-ecosystems
       run: |-
-        ./gradlew --quiet listModules
-        echo "modules=$(cat build/modules.json)" >> $GITHUB_OUTPUT
-        echo "Found modules: $(cat build/modules.json)"
+        ./gradlew --quiet listEcosystems
+        echo "ecosystems=$(cat build/ecosystems.json)" >> $GITHUB_OUTPUT
+        echo "Found ecosystems: $(cat build/ecosystems.json)"
       shell: bash
   build:
     runs-on: ubuntu-latest
     needs:
-    - discover_modules
+    - discover_ecosystems
     strategy:
       matrix:
-        module:
-        - ${{ fromJson(needs.discover_modules.outputs.modules) }}
+        ecosystem:
+        - ${{ fromJson(needs.discover_ecosystems.outputs.ecosystems) }}
       fail-fast: false
     steps:
     - name: Checkout
@@ -44,8 +44,8 @@ jobs:
         distribution: temurin
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
-    - name: Build and test module
-      run: ./gradlew ${{ matrix.module }}:build
+    - name: Build and test the ecosystem
+      run: ./gradlew build-${{ matrix.ecosystem }} --continue
       shell: bash
   label:
     runs-on: ubuntu-latest

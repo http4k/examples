@@ -1,4 +1,4 @@
-// The shared build of a Fanbelt example: test fixtures, JUnit, and the http4kPatches configuration.
+// The shared build of a Fanbelt example: test fixtures and JUnit.
 plugins {
     `java-library`
     `java-test-fixtures`
@@ -15,17 +15,3 @@ dependencies {
 tasks.withType<AbstractArchiveTask>().configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
-
-// Tests run with the patched http4k classes ahead of the originals. The patches stay off the compile
-// classpath, where two copies of the same classes would clash.
-val http4kPatches = configurations.create("http4kPatches") {
-    isCanBeConsumed = false
-    isTransitive = false
-    attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
-        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
-        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
-    }
-}
-
-tasks.withType<Test>().configureEach { classpath = http4kPatches + classpath }
