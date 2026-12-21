@@ -5,6 +5,10 @@ A small http4k app that applies the [http4k Verify](https://www.http4k.org/ecosy
 ## Verify it
 
 ```shell
+./gradlew :http4k-ee-verify-supply-chain:check
+
+# or explicity with 
+
 ./gradlew :http4k-ee-verify-supply-chain:verifyHttp4kDependencies
 ```
 
