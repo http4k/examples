@@ -8,6 +8,7 @@ Example apps for [Fanbelt](https://www.http4k.org/ecosystem/aether/reference/fan
 | [Box office](./boxoffice) | The tutorial's app: fans racing for seats, reservations that lapse, who's watching, and payment taken by a job. |
 | [Features](./features) | A team's project space, with one small tool per concept. It runs on one node, as a cluster, or on Postgres and Redis. |
 | [Chat (sl4k)](./sl4k) | A team chat: unread counts, typing indicators, private channels, threads, reactions, search, attachments and link previews. |
+| [Town square](./townsquare) | A space to walk around in: one person per tile, who is near you, and a chat in each zone. |
 
 Each example has [the shape of an app](https://www.http4k.org/ecosystem/aether/reference/fanbelt/reference/#the-shape-of-an-app). Open an example in two browsers, or in a normal and a private window, to see changes go live.
 

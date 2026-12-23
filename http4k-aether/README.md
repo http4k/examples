@@ -5,4 +5,4 @@ These examples use [http4k Aether](https://www.http4k.org/ecosystem/aether/) pro
 ## Modules
 
 ### [Fanbelt](./fanbelt)
-Live, multi-user web apps: a todo list, a box office, a team project space and a team chat (sl4k).
+Live, multi-user web apps: a todo list, a box office, a team project space, a team chat (sl4k) and a town square.
