@@ -15,12 +15,14 @@ class Tile private constructor(value: String) : StringValue(value) {
     private val column get() = value.first() - 'A'
     private val row get() = value.drop(1).toInt() - 1
 
-    fun next(direction: Direction) = Tile.ofOrNull("${'A' + column + direction.columns}${row + direction.rows + 1}")
+    fun next(direction: Direction) = Tile.ofOrNull(written(column + direction.columns, row + direction.rows))
 
     companion object : StringValueFactory<Tile>(::Tile, "[A-Z][1-9][0-9]?".regex)
 }
 
-fun Tile(column: Int, row: Int) = Tile.of("${'A' + column}${row + 1}")
+fun Tile(column: Int, row: Int) = Tile.of(written(column, row))
+
+private fun written(column: Int, row: Int) = "${'A' + column}${row + 1}"
 
 enum class Direction(val columns: Int, val rows: Int) {
     NORTH(0, -1), SOUTH(0, 1), EAST(1, 0), WEST(-1, 0)

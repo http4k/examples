@@ -18,14 +18,14 @@ class Walking(private val tables: TownsquareTables, private val map: TownMap, pr
 
     fun isOpen(tile: Tile) = tile in map.open
 
-    fun positionOf(person: ViewerId) = stillHeld(tables.positions.page(Position::person eq person).items).firstOrNull()
+    fun positionOf(person: ViewerId) = stillHeld(rowsOf(person)).firstOrNull()
 
     fun move(position: Position, to: Tile) {
         tables.positions.delete(position.id)
         standOn(to, position.person)
     }
 
-    fun leave(person: ViewerId) = tables.positions.page(Position::person eq person).items.forEach { tables.positions.delete(it.id) }
+    fun leave(person: ViewerId) = rowsOf(person).forEach { tables.positions.delete(it.id) }
 
     fun at(tile: Tile) = tables.positions.get(tile)?.takeIf { it.heldAt(clock.instant()) }
 
@@ -33,4 +33,6 @@ class Walking(private val tables: TownsquareTables, private val map: TownMap, pr
         val position = Position(tile, person, clock.instant() + STANDING_FOR)
         if (tables.positions.get(tile) == null) tables.positions.insert(position) else tables.positions.update(tile) { position }
     }
+
+    private fun rowsOf(person: ViewerId) = tables.positions.page(Position::person eq person).items
 }
