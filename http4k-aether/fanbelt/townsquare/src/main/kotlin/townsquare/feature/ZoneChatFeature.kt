@@ -11,6 +11,7 @@ import townsquare.domain.TownMap
 import townsquare.domain.ViewerId
 import townsquare.domain.ZoneName
 import townsquare.domain.lineField
+import townsquare.domain.tileOf
 import townsquare.store.TownsquareTables
 import java.time.Clock
 import java.util.Random
@@ -21,7 +22,7 @@ class ZoneChatFeature(walking: WalkingFeature, map: TownMap, clock: Clock, rando
     val lines by state(ZoneName) { chat, zone -> chat.lines(zone) }
 
     val heard by derived { ctx, person: ViewerId ->
-        val zone = ctx.read(walking.square).firstOrNull { it.person == person }?.let { map.zones[it.id] }
+        val zone = ctx.read(walking.square).tileOf(person)?.let(map.zones::get)
         if (zone == null) emptyList() else ctx.read(lines, zone)
     }
 

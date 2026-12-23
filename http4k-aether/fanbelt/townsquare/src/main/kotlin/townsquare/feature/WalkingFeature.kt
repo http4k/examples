@@ -13,6 +13,7 @@ import townsquare.domain.NEARBY_WITHIN
 import townsquare.domain.TownMap
 import townsquare.domain.ViewerId
 import townsquare.domain.stepField
+import townsquare.domain.tileOf
 import townsquare.store.TownsquareTables
 import java.time.Clock
 
@@ -27,7 +28,7 @@ class WalkingFeature(map: TownMap, clock: Clock) : Feature<Walking, Actor>({ tab
 
     val nearby by derived { ctx, person: ViewerId ->
         val standing = ctx.read(square)
-        val mine = standing.firstOrNull { it.person == person }?.id
+        val mine = standing.tileOf(person)
         if (mine == null) emptySet() else standing.filter { it.person != person && it.id.distanceTo(mine) <= NEARBY_WITHIN }.map { it.person }.toSet()
     }
 

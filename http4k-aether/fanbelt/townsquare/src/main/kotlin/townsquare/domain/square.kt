@@ -51,6 +51,8 @@ data class Position(override val id: Tile, val person: ViewerId, val expiresAt: 
     fun heldAt(now: Instant) = now < expiresAt
 }
 
+fun List<Position>.tileOf(person: ViewerId) = firstOrNull { it.person == person }?.id
+
 val stepField = FieldName.of("step")
 
 sealed interface Actor {
