@@ -11,3 +11,4 @@ intellij-settings/
 **/CLAUDE.md
 **/*.actual
 /.kotlin/
+.wayfinder/
