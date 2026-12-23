@@ -1,0 +1,50 @@
+package townsquare.domain
+
+import dev.forkhandles.values.StringValue
+import dev.forkhandles.values.StringValueFactory
+import dev.forkhandles.values.ofOrNull
+import dev.forkhandles.values.regex
+import org.http4k.fanbelt.input.FieldName
+import org.http4k.fanbelt.store.Identified
+import java.time.Duration
+import java.time.Instant
+
+val STANDING_FOR: Duration = Duration.ofMinutes(30)
+
+class Tile private constructor(value: String) : StringValue(value) {
+    private val column get() = value.first() - 'A'
+    private val row get() = value.drop(1).toInt() - 1
+
+    fun next(direction: Direction) = Tile.ofOrNull("${'A' + column + direction.columns}${row + direction.rows + 1}")
+
+    companion object : StringValueFactory<Tile>(::Tile, "[A-Z][1-9][0-9]?".regex)
+}
+
+fun Tile(column: Int, row: Int) = Tile.of("${'A' + column}${row + 1}")
+
+enum class Direction(val columns: Int, val rows: Int) {
+    NORTH(0, -1), SOUTH(0, 1), EAST(1, 0), WEST(-1, 0)
+}
+
+data class TownMap(val open: Set<Tile>, val spawns: List<Tile>) {
+    companion object {
+        fun parse(vararg rows: String): TownMap {
+            val tiles = rows.flatMapIndexed { row, line -> line.mapIndexed { column, ground -> Tile(column, row) to ground } }
+            return TownMap(
+                tiles.filter { (_, ground) -> ground != '#' }.map { it.first }.toSet(),
+                tiles.filter { (_, ground) -> ground == 'S' }.map { it.first },
+            )
+        }
+    }
+}
+
+data class Position(override val id: Tile, val person: ViewerId, val expiresAt: Instant) : Identified<Tile> {
+    fun heldAt(now: Instant) = now < expiresAt
+}
+
+val stepField = FieldName.of("step")
+
+sealed interface Actor {
+    data class Person(val id: ViewerId) : Actor
+    data object System : Actor
+}
