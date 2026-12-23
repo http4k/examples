@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two people step onto the same tile, and the one who loses steps elsewhere</title>
+<style>
+:root { --ink: #1d1d1f; --line: #dcdce2; --band: #f6f6f8; --page: #ffffff; --hollow: #8a8a94; --changes: #2f9e44; --rejected: #e03131; --denied: #9c36b5; --happened: #f08c00; --tenant0: #f08c00; --tenant1: #1c7ed6; --tenant2: #0ca678; --tenant3: #ae3ec9; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ececf1; --line: #3a3a42; --band: #222228; --page: #18181b; --hollow: #9a9aa4; --changes: #40c057; --rejected: #fa5252; --denied: #cc5de8; --happened: #ffa94d; --tenant0: #ffa94d; --tenant1: #4dabf7; --tenant2: #38d9a9; --tenant3: #da77f2; } }
+body { background: var(--page); color: var(--ink); font: 14px system-ui, sans-serif; margin: 24px; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+.band { fill: var(--band); }
+.stage { fill: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.name { fill: var(--ink); font: 13px ui-monospace, Menlo, monospace; }
+.lane { stroke: var(--line); stroke-width: 1.5; }
+.link { fill: none; stroke-width: 2; stroke-linecap: round; opacity: .8; animation: draw .3s ease-out both; }
+.marble { animation: pop .3s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; transform-origin: center; }
+.glyph { fill: #ffffff; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.changes { fill: var(--changes); }
+.rejected { fill: var(--rejected); }
+.denied { fill: var(--denied); }
+.dropped { fill: var(--page); stroke: var(--hollow); stroke-width: 2; }
+circle.tenant0 { fill: var(--tenant0); } .link.tenant0 { stroke: var(--tenant0); }
+circle.tenant1 { fill: var(--tenant1); } .link.tenant1 { stroke: var(--tenant1); }
+circle.tenant2 { fill: var(--tenant2); } .link.tenant2 { stroke: var(--tenant2); }
+circle.tenant3 { fill: var(--tenant3); } .link.tenant3 { stroke: var(--tenant3); }
+circle.happened { fill: var(--happened); } .link.happened { stroke: var(--happened); }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .link, .marble { animation: none; } }
+</style>
+</head>
+<body>
+<h1>Two people step onto the same tile, and the one who loses steps elsewhere</h1>
+<svg width="1104" height="674" viewBox="0 0 1104 674" role="img" aria-label="Two people step onto the same tile, and the one who loses steps elsewhere">
+<rect class="band" x="0" y="0" width="1104" height="120" rx="10"/><text class="stage" x="14" y="19" dominant-baseline="central">Acted</text>
+<rect class="band" x="0" y="130" width="1104" height="80" rx="10"/><text class="stage" x="14" y="149" dominant-baseline="central">Published</text>
+<rect class="band" x="0" y="220" width="1104" height="280" rx="10"/><text class="stage" x="14" y="239" dominant-baseline="central">Redrawn</text>
+<rect class="band" x="0" y="510" width="1104" height="160" rx="10"/><text class="stage" x="14" y="529" dominant-baseline="central">Sent</text>
+<text class="name" x="14" y="54" dominant-baseline="central">bob step @acme</text><line class="lane" x1="174" y1="54" x2="1094" y2="54"/>
+<text class="name" x="14" y="94" dominant-baseline="central">ann step @acme</text><line class="lane" x1="174" y1="94" x2="1094" y2="94"/>
+<text class="name" x="14" y="184" dominant-baseline="central">positions @acme</text><line class="lane" x1="174" y1="184" x2="1094" y2="184"/>
+<text class="name" x="14" y="274" dominant-baseline="central">#square(ann) @acme</text><line class="lane" x1="174" y1="274" x2="1094" y2="274"/>
+<text class="name" x="14" y="314" dominant-baseline="central">#zone(ann) @acme</text><line class="lane" x1="174" y1="314" x2="1094" y2="314"/>
+<text class="name" x="14" y="354" dominant-baseline="central">#nearby(ann) @acme</text><line class="lane" x1="174" y1="354" x2="1094" y2="354"/>
+<text class="name" x="14" y="394" dominant-baseline="central">#square(bob) @acme</text><line class="lane" x1="174" y1="394" x2="1094" y2="394"/>
+<text class="name" x="14" y="434" dominant-baseline="central">#zone(bob) @acme</text><line class="lane" x1="174" y1="434" x2="1094" y2="434"/>
+<text class="name" x="14" y="474" dominant-baseline="central">#nearby(bob) @acme</text><line class="lane" x1="174" y1="474" x2="1094" y2="474"/>
+<text class="name" x="14" y="564" dominant-baseline="central">ann #square @acme</text><line class="lane" x1="174" y1="564" x2="1094" y2="564"/>
+<text class="name" x="14" y="604" dominant-baseline="central">bob #square @acme</text><line class="lane" x1="174" y1="604" x2="1094" y2="604"/>
+<text class="name" x="14" y="644" dominant-baseline="central">ann #zone @acme</text><line class="lane" x1="174" y1="644" x2="1094" y2="644"/>
+<path class="link happened" d="M 224 68 V 170 Q 224 184 238 184 H 249" pathLength="1" stroke-dasharray="1" style="animation-delay: 0.30s"/>
+<path class="link happened" d="M 664 108 V 170 Q 664 184 678 184 H 689" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.05s"/>
+<path class="link happened" d="M 264 198 V 260 Q 264 274 278 274 H 289" pathLength="1" stroke-dasharray="1" style="animation-delay: 0.55s"/>
+<path class="link happened" d="M 264 198 V 300 Q 264 314 278 314 H 329" pathLength="1" stroke-dasharray="1" style="animation-delay: 0.80s"/>
+<path class="link happened" d="M 264 198 V 340 Q 264 354 278 354 H 369" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.05s"/>
+<path class="link happened" d="M 264 198 V 380 Q 264 394 278 394 H 409" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.30s"/>
+<path class="link happened" d="M 264 198 V 420 Q 264 434 278 434 H 449" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.55s"/>
+<path class="link happened" d="M 264 198 V 460 Q 264 474 278 474 H 489" pathLength="1" stroke-dasharray="1" style="animation-delay: 1.80s"/>
+<path class="link happened" d="M 704 198 V 260 Q 704 274 718 274 H 729" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.30s"/>
+<path class="link happened" d="M 704 198 V 300 Q 704 314 718 314 H 769" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.55s"/>
+<path class="link happened" d="M 704 198 V 340 Q 704 354 718 354 H 809" pathLength="1" stroke-dasharray="1" style="animation-delay: 3.80s"/>
+<path class="link happened" d="M 704 198 V 380 Q 704 394 718 394 H 849" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.05s"/>
+<path class="link happened" d="M 704 198 V 420 Q 704 434 718 434 H 889" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.30s"/>
+<path class="link happened" d="M 704 198 V 460 Q 704 474 718 474 H 929" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.55s"/>
+<path class="link happened" d="M 304 288 V 550 Q 304 564 318 564 H 529" pathLength="1" stroke-dasharray="1" style="animation-delay: 2.05s"/>
+<path class="link happened" d="M 744 288 V 550 Q 744 564 758 564 H 969" pathLength="1" stroke-dasharray="1" style="animation-delay: 4.80s"/>
+<path class="link happened" d="M 784 328 V 630 Q 784 644 798 644 H 1009" pathLength="1" stroke-dasharray="1" style="animation-delay: 5.05s"/>
+<path class="link happened" d="M 424 408 V 590 Q 424 604 438 604 H 569" pathLength="1" stroke-dasharray="1" style="animation-delay: 2.30s"/>
+<path class="link happened" d="M 864 408 V 590 Q 864 604 878 604 H 1049" pathLength="1" stroke-dasharray="1" style="animation-delay: 5.30s"/>
+<g class="marble" style="animation-delay: 0.30s"><circle class="changes" cx="224" cy="54" r="12"/><text class="glyph" x="224" y="54">✓</text></g>
+<g class="marble" style="animation-delay: 2.80s"><circle class="rejected" cx="624" cy="94" r="12"/><text class="glyph" x="624" y="94">✗</text></g>
+<g class="marble" style="animation-delay: 3.05s"><circle class="changes" cx="664" cy="94" r="12"/><text class="glyph" x="664" y="94">✓</text></g>
+<g class="marble" style="animation-delay: 0.55s"><circle class="happened" cx="264" cy="184" r="12"/></g>
+<g class="marble" style="animation-delay: 3.30s"><circle class="happened" cx="704" cy="184" r="12"/></g>
+<g class="marble" style="animation-delay: 0.80s"><circle class="happened" cx="304" cy="274" r="12"/></g>
+<g class="marble" style="animation-delay: 3.55s"><circle class="happened" cx="744" cy="274" r="12"/></g>
+<g class="marble" style="animation-delay: 1.05s"><circle class="dropped" cx="344" cy="314" r="12"/></g>
+<g class="marble" style="animation-delay: 3.80s"><circle class="happened" cx="784" cy="314" r="12"/></g>
+<g class="marble" style="animation-delay: 1.30s"><circle class="dropped" cx="384" cy="354" r="12"/></g>
+<g class="marble" style="animation-delay: 4.05s"><circle class="dropped" cx="824" cy="354" r="12"/></g>
+<g class="marble" style="animation-delay: 1.55s"><circle class="happened" cx="424" cy="394" r="12"/></g>
+<g class="marble" style="animation-delay: 4.30s"><circle class="happened" cx="864" cy="394" r="12"/></g>
+<g class="marble" style="animation-delay: 1.80s"><circle class="dropped" cx="464" cy="434" r="12"/></g>
+<g class="marble" style="animation-delay: 4.55s"><circle class="dropped" cx="904" cy="434" r="12"/></g>
+<g class="marble" style="animation-delay: 2.05s"><circle class="dropped" cx="504" cy="474" r="12"/></g>
+<g class="marble" style="animation-delay: 4.80s"><circle class="dropped" cx="944" cy="474" r="12"/></g>
+<g class="marble" style="animation-delay: 2.30s"><circle class="happened" cx="544" cy="564" r="12"/></g>
+<g class="marble" style="animation-delay: 5.05s"><circle class="happened" cx="984" cy="564" r="12"/></g>
+<g class="marble" style="animation-delay: 2.55s"><circle class="happened" cx="584" cy="604" r="12"/></g>
+<g class="marble" style="animation-delay: 5.55s"><circle class="happened" cx="1064" cy="604" r="12"/></g>
+<g class="marble" style="animation-delay: 5.30s"><circle class="happened" cx="1024" cy="644" r="12"/></g>
+</svg>
+</body>
+</html>
