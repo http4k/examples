@@ -39,5 +39,7 @@ class DomainTownsquareDriver : TownsquareDriver {
         override fun standsOn() = tenant.read(walking.square).firstOrNull { it.person == id }?.id
 
         override fun sees() = tenant.read(walking.square).associate { Viewer(it.person).name to it.id }
+
+        override fun seesNearby() = tenant.read(walking.nearby, id).map { Viewer(it).name }.toSet()
     }
 }

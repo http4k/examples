@@ -7,10 +7,11 @@ import townsquare.domain.TownMap
 import java.time.Duration
 
 val SQUARE = TownMap.parse(
-    "#####",
-    "#S.S#",
-    "#...#",
-    "#####",
+    "#########",
+    "#S.S....#",
+    "#.......#",
+    "#.......#",
+    "#########",
 )
 
 interface TownsquareDriver {
@@ -25,4 +26,5 @@ interface Person {
     fun steps(direction: Direction): Verdict
     fun standsOn(): Tile?
     fun sees(): Map<String, Tile>
+    fun seesNearby(): Set<String>
 }

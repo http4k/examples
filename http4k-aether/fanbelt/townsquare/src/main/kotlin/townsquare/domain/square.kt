@@ -8,12 +8,18 @@ import org.http4k.fanbelt.input.FieldName
 import org.http4k.fanbelt.store.Identified
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.abs
+import kotlin.math.max
 
 val STANDING_FOR: Duration = Duration.ofMinutes(30)
+
+const val NEARBY_WITHIN = 2
 
 class Tile private constructor(value: String) : StringValue(value) {
     private val column get() = value.first() - 'A'
     private val row get() = value.drop(1).toInt() - 1
+
+    fun distanceTo(other: Tile) = max(abs(column - other.column), abs(row - other.row))
 
     fun next(direction: Direction) = Tile.ofOrNull(written(column + direction.columns, row + direction.rows))
 
