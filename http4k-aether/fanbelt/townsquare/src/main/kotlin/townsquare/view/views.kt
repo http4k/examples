@@ -41,10 +41,9 @@ fun mapView(map: TownMap, scene: Scene, me: ViewerId): MapView {
     val lastSaid = scene.hearing.lines.associate { it.by to it.text.value }
     val ground = (0 until map.rows).flatMap { row ->
         (0 until map.columns).map { column ->
-            val tile = Tile(column, row)
-            when {
-                tile !in map.open -> "wall"
-                tile in map.spawns -> "spawn"
+            when (val tile = Tile(column, row)) {
+                !in map.open -> "wall"
+                in map.spawns -> "spawn"
                 else -> map.zones[tile]?.let { "zone-${it.style()}" } ?: "floor"
             }
         }
