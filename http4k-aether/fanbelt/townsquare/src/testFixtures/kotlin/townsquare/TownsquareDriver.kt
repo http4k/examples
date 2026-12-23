@@ -4,14 +4,16 @@ import org.http4k.fanbelt.testing.Verdict
 import townsquare.domain.Direction
 import townsquare.domain.Tile
 import townsquare.domain.TownMap
+import townsquare.domain.ZoneName
 import java.time.Duration
 
 val SQUARE = TownMap.parse(
     "#########",
-    "#S.S....#",
-    "#.......#",
-    "#.......#",
+    "#S.S.bbb#",
+    "#aaa.bbb#",
+    "#....bbb#",
     "#########",
+    zones = mapOf('a' to ZoneName.of("Lounge"), 'b' to ZoneName.of("Library")),
 )
 
 interface TownsquareDriver {
@@ -27,4 +29,8 @@ interface Person {
     fun standsOn(): Tile?
     fun sees(): Map<String, Tile>
     fun seesNearby(): Set<String>
+    fun says(text: String): Verdict
+    fun hears(): List<LineHeard>
 }
+
+data class LineHeard(val by: String, val text: String)

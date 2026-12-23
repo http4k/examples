@@ -34,13 +34,14 @@ enum class Direction(val columns: Int, val rows: Int) {
     NORTH(0, -1), SOUTH(0, 1), EAST(1, 0), WEST(-1, 0)
 }
 
-data class TownMap(val open: Set<Tile>, val spawns: List<Tile>) {
+data class TownMap(val open: Set<Tile>, val spawns: List<Tile>, val zones: Map<Tile, ZoneName>) {
     companion object {
-        fun parse(vararg rows: String): TownMap {
+        fun parse(vararg rows: String, zones: Map<Char, ZoneName> = emptyMap()): TownMap {
             val tiles = rows.flatMapIndexed { row, line -> line.mapIndexed { column, ground -> Tile(column, row) to ground } }
             return TownMap(
                 tiles.filter { (_, ground) -> ground != '#' }.map { it.first }.toSet(),
                 tiles.filter { (_, ground) -> ground == 'S' }.map { it.first },
+                tiles.mapNotNull { (tile, ground) -> zones[ground]?.let { tile to it } }.toMap(),
             )
         }
     }

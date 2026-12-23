@@ -1,3 +1,3 @@
 package townsquare
 
-interface TownsquareContract : WalkingContract, NearbyContract
+interface TownsquareContract : WalkingContract, NearbyContract, ZoneChatContract
