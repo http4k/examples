@@ -1,0 +1,10 @@
+<section id="zone" class="card {{style}}" data-zone="{{zone}}">
+  <div class="head"><h2>{{title}}</h2>{{#unless zone}}<p>Walk into a zone to talk</p>{{/unless}}</div>
+  <div class="body">
+  {{#if zone}}
+    {{#if lines}}<ul class="lines">{{#each lines}}<li><span class="dot" style="background: {{face.colour}}">{{face.initials}}</span><span><span class="by">{{face.name}}</span><span class="text">{{text}}</span></span></li>{{/each}}</ul>{{else}}<p class="muted">Nobody has said anything here yet.</p>{{/if}}
+  {{else}}
+    <p class="muted">Each zone on the map has its own chat.</p>
+  {{/if}}
+  </div>
+</section>

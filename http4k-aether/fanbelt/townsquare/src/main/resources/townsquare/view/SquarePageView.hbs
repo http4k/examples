@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="{{shell.base}}">
+{{> townsquare/view/Head}}
+</head>
+<body data-init="{{shell.connect}}" data-signals="{{shell.signals}}" data-on:keydown__window="evt.key === 'ArrowUp' && @post('step/north'); evt.key === 'ArrowDown' && @post('step/south'); evt.key === 'ArrowLeft' && @post('step/west'); evt.key === 'ArrowRight' && @post('step/east')">
+  <nav class="bar"><a href="./">Town square</a><span class="tag">Live</span></nav>
+  <main class="layout">
+    <section class="map">
+      {{{shell.regions.square}}}
+      <div class="under">
+        <p class="error" data-show="$errors.step" data-text="$errors.step"></p>
+        <p class="hint" data-show="!$errors.step">Walk with the arrow keys or the buttons.</p>
+        <div class="pad">
+          <button id="step-north" class="north" aria-label="Step north" data-on:click="@post('step/north')">&uarr;</button>
+          <button id="step-west" class="west" aria-label="Step west" data-on:click="@post('step/west')">&larr;</button>
+          <button id="step-south" aria-label="Step south" data-on:click="@post('step/south')">&darr;</button>
+          <button id="step-east" aria-label="Step east" data-on:click="@post('step/east')">&rarr;</button>
+        </div>
+      </div>
+    </section>
+    <aside class="panel">
+      {{{shell.regions.zone}}}
+      <form class="say" data-on:submit="@post('say')">
+        <input data-bind:line placeholder="Say something to your zone" aria-label="Line" autocomplete="off">
+        <button>Say</button>
+      </form>
+      <p class="error" data-show="$errors.line" data-text="$errors.line"></p>
+      {{{shell.regions.nearby}}}
+    </aside>
+  </main>
+</body>
+</html>

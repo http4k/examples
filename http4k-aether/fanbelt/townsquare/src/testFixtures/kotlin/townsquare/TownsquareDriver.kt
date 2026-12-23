@@ -31,6 +31,7 @@ interface Person {
     fun seesNearby(): Set<String>
     fun says(text: String): Verdict
     fun hears(): List<LineHeard>
+    fun standsIn(): String?
 }
 
 data class LineHeard(val by: String, val text: String)

@@ -25,4 +25,8 @@ class LineText private constructor(value: String) : StringValue(value) {
 
 data class Line(override val id: LineId, val zone: ZoneName, val by: ViewerId, val text: LineText) : Identified<LineId>
 
+data class Hearing(val zone: ZoneName?, val lines: List<Line>)
+
+data class Scene(val standing: List<Position>, val hearing: Hearing)
+
 val lineField = FieldName.of("line")

@@ -1,0 +1,4 @@
+<section id="nearby" class="card">
+  <div class="head"><h2>Near you</h2><p>Within two tiles</p></div>
+  <div class="body">{{#if people}}<ul class="faces">{{#each people}}<li><span class="dot" style="background: {{colour}}">{{initials}}</span><span class="name">{{name}}</span></li>{{/each}}</ul>{{else}}<p class="muted">Nobody yet. Walk over to someone.</p>{{/if}}</div>
+</section>

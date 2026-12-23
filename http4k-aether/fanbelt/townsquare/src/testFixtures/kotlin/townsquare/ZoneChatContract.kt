@@ -68,4 +68,15 @@ interface ZoneChatContract {
 
         assertThat(ann.says("   "), equalTo(Verdict.Rejected("Say something first")))
     }
+
+    @Test
+    fun `a person sees the name of the zone they stand in`() {
+        val ann = driver.person("ann")
+        ann.arrives()
+        assertThat(ann.standsIn(), equalTo(null))
+
+        ann.steps(SOUTH)
+
+        eventually { assertThat(ann.standsIn(), equalTo("Lounge")) }
+    }
 }

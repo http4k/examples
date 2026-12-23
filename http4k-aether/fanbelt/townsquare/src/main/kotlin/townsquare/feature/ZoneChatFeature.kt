@@ -6,7 +6,9 @@ import org.http4k.fanbelt.feature.Rejected
 import org.http4k.fanbelt.feature.check
 import org.http4k.fanbelt.feature.orElse
 import townsquare.domain.Actor
+import townsquare.domain.Hearing
 import townsquare.domain.LineText
+import townsquare.domain.Scene
 import townsquare.domain.TownMap
 import townsquare.domain.ViewerId
 import townsquare.domain.ZoneName
@@ -23,8 +25,10 @@ class ZoneChatFeature(walking: WalkingFeature, map: TownMap, clock: Clock, rando
 
     val heard by derived { ctx, person: ViewerId ->
         val zone = ctx.read(walking.square).tileOf(person)?.let(map.zones::get)
-        if (zone == null) emptyList() else ctx.read(lines, zone)
+        Hearing(zone, if (zone == null) emptyList() else ctx.read(lines, zone))
     }
+
+    val scene by derived { ctx, person: ViewerId -> Scene(ctx.read(walking.square), ctx.read(heard, person)) }
 
     val say by operation(walking.person) { chat, _, said: String, person ->
         val text = lineField.check(LineText, said, "Say something first").orElse { return@operation it }

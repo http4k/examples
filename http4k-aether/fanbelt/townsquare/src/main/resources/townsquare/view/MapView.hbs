@@ -1,0 +1,4 @@
+<div id="square" class="board" style="--columns: {{columns}}; aspect-ratio: {{columns}} / {{rows}}">
+  <div class="ground">{{#each ground}}<i class="{{this}}"></i>{{/each}}</div>
+  {{#each people}}<div id="p-{{id}}" class="p{{#if me}} me{{/if}}" data-tile="{{tile}}" style="left: {{left}}%; top: {{top}}%">{{#if said}}<span class="said">{{said}}</span>{{/if}}<span class="face" style="background: {{face.colour}}">{{#if me}}<span class="glow"></span>{{/if}}{{face.initials}}</span><span class="tag">{{face.name}}</span></div>{{/each}}
+</div>

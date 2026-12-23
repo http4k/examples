@@ -16,8 +16,8 @@ val STANDING_FOR: Duration = Duration.ofMinutes(30)
 const val NEARBY_WITHIN = 2
 
 class Tile private constructor(value: String) : StringValue(value) {
-    private val column get() = value.first() - 'A'
-    private val row get() = value.drop(1).toInt() - 1
+    val column get() = value.first() - 'A'
+    val row get() = value.drop(1).toInt() - 1
 
     fun distanceTo(other: Tile) = max(abs(column - other.column), abs(row - other.row))
 
@@ -34,14 +34,22 @@ enum class Direction(val columns: Int, val rows: Int) {
     NORTH(0, -1), SOUTH(0, 1), EAST(1, 0), WEST(-1, 0)
 }
 
-data class TownMap(val open: Set<Tile>, val spawns: List<Tile>, val zones: Map<Tile, ZoneName>) {
+data class TownMap(
+    val open: Set<Tile>,
+    val spawns: List<Tile>,
+    val zones: Map<Tile, ZoneName>,
+    val columns: Int,
+    val rows: Int
+) {
     companion object {
         fun parse(vararg rows: String, zones: Map<Char, ZoneName> = emptyMap()): TownMap {
             val tiles = rows.flatMapIndexed { row, line -> line.mapIndexed { column, ground -> Tile(column, row) to ground } }
             return TownMap(
-                tiles.filter { (_, ground) -> ground != '#' }.map { it.first }.toSet(),
-                tiles.filter { (_, ground) -> ground == 'S' }.map { it.first },
-                tiles.mapNotNull { (tile, ground) -> zones[ground]?.let { tile to it } }.toMap(),
+                tiles.filter { [_, ground] -> ground != '#' }.map { it.first }.toSet(),
+                tiles.filter { [_, ground] -> ground == 'S' }.map { it.first },
+                tiles.mapNotNull { [tile, ground] -> zones[ground]?.let { tile to it } }.toMap(),
+                rows.maxOf { it.length },
+                rows.size,
             )
         }
     }

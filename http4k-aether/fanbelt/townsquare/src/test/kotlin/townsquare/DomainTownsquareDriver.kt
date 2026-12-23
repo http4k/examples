@@ -46,6 +46,8 @@ class DomainTownsquareDriver : TownsquareDriver {
     
         override fun says(text: String) = tenant.execute(chat.say, actor, text)
 
-        override fun hears() = tenant.read(chat.heard, id).map { LineHeard(Viewer(it.by).name, it.text.value) }
+        override fun hears() = tenant.read(chat.heard, id).lines.map { LineHeard(Viewer(it.by).name, it.text.value) }
+    
+        override fun standsIn() = tenant.read(chat.heard, id).zone?.value
     }
 }
